@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Der Die Das QUEST</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #3a5fc8;
+      --accent:    #f0c040;
+      --bg:        #f7f8fc;
+      --surface:   #ffffff;
+      --text:      #1a1a2e;
+      --muted:     #6b7280;
+      --border:    #e2e8f0;
+      --radius:    10px;
+      --max-width: 800px;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "🇩🇪";
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 4rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    header .app-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 0.35rem;
+    }
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    header .meta {
+      font-size: 0.85rem;
+      opacity: 0.78;
+    }
+
+    /* ── Notice banner ── */
+    .notice {
+      background: #fffbeb;
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      color: #78350f;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .notice span { flex-shrink: 0; font-size: 1.1rem; }
+
+    /* ── Sections ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+    }
+    section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .icon {
+      font-size: 1.1rem;
+    }
+    section p, section li {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 0.6rem;
+    }
+    section ul, section ol {
+      padding-left: 1.4rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    section li:last-child { margin-bottom: 0; }
+    section p:last-child  { margin-bottom: 0; }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+    }
+
+    /* ── Data table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+    }
+    td {
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      color: #374151;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .contact-card h2 {
+      color: #fff;
+      border-bottom-color: rgba(255,255,255,0.25);
+      margin-bottom: 1rem;
+    }
+    .contact-card p { color: rgba(255,255,255,0.88); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .contact-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { padding: 1.75rem 1.25rem 1.5rem; }
+      header h1 { font-size: 1.4rem; }
+      section { padding: 1.25rem 1.1rem; }
+      table { font-size: 0.82rem; }
+      th, td { padding: 0.5rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header>
+    <div class="app-label">Privacy Policy</div>
+    <h1>Der Die Das QUEST</h1>
+    <div class="meta">
+      Package: com.gurup.derdiedasquest.grmasc &nbsp;|&nbsp;
+      Developer: Gurup Games &nbsp;|&nbsp;
+      Platform: Android (Google Play)
+    </div>
+  </header>
+
+  <!-- ══════════ NOTICE ══════════ -->
+  <div class="notice">
+    <span>ℹ️</span>
+    <div>
+      <strong>Short summary:</strong> Der Die Das QUEST does not collect, store, or share any personal data.
+      All your progress and settings live exclusively on your own device and never leave it.
+    </div>
+  </div>
+
+  <!-- ══════════ 1. INTRODUCTION ══════════ -->
+  <section>
+    <h2><span class="icon">📄</span>1. Introduction</h2>
+    <p>
+      Welcome to <strong>Der Die Das QUEST</strong> ("the App", "we", "our", or "us"), developed and published
+      by <strong>Gurup Games</strong>. This Privacy Policy explains how we handle information in connection with
+      your use of the App on Android devices distributed via the Google Play Store.
+    </p>
+    <p>
+      We are committed to protecting your privacy. Please read this policy carefully. By using Der Die Das QUEST,
+      you acknowledge that you have read and understood this Privacy Policy.
+    </p>
+    <div class="highlight">
+      <strong>Core principle:</strong> We designed Der Die Das QUEST to work entirely on your device.
+      We do not operate servers that receive your data, and we do not sell or share your information with anyone.
+    </div>
+  </section>
+
+  <!-- ══════════ 2. ABOUT THE APP ══════════ -->
+  <section>
+    <h2><span class="icon">🎮</span>2. About the App</h2>
+    <p>
+      Der Die Das QUEST is an educational mobile game that helps learners practise German noun genders
+      (<em>der, die, das</em>) through interactive game modes, including:
+    </p>
+    <ul>
+      <li>Word Snake — navigate a growing snake to collect the correct noun gender</li>
+      <li>Falling Word Quiz — catch words with the right article before they hit the ground</li>
+      <li>Progress Map — visualise your learning journey across lesson stages</li>
+      <li>Leitner Flashcard Review — spaced-repetition flashcards for long-term retention</li>
+    </ul>
+    <p>
+      The App includes a <strong>Self-Reported Learner Age</strong> setting that lets users customise the
+      experience for their age group. The App is designed to be <strong>fully playable offline</strong>.
+    </p>
+  </section>
+
+  <!-- ══════════ 3. INFORMATION WE COLLECT ══════════ -->
+  <section>
+    <h2><span class="icon">🗂️</span>3. Information We Collect</h2>
+    <p>
+      <strong>We do not collect any personal information.</strong> No data is transmitted to us or any third party
+      as a result of your use of the App.
+    </p>
+    <p>The following data is stored <em>locally on your device only</em> to make the App function:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Storage Location</th>
+          <th>Purpose</th>
+          <th>Leaves Device?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>XP &amp; Level Progress</td>
+          <td>Room Database (SQLite)</td>
+          <td>Track gameplay progression</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td>Unlocked Themes &amp; Skins</td>
+          <td>Room Database (SQLite)</td>
+          <td>Persist cosmetic unlocks</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td>Spaced-Repetition Progress</td>
+          <td>Room Database (SQLite)</td>
+          <td>Leitner flashcard scheduling</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td>App Settings</td>
+          <td>SharedPreferences</td>
+          <td>Save user preferences (sound, theme, etc.)</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td>Self-Reported Learner Age</td>
+          <td>SharedPreferences</td>
+          <td>Customise content difficulty &amp; UI</td>
+          <td>Never</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:0.85rem;">
+      We do <strong>not</strong> collect names, email addresses, phone numbers, precise location, device
+      identifiers, IP addresses, browsing history, or any other personal data.
+    </p>
+  </section>
+
+  <!-- ══════════ 4. HOW WE USE INFORMATION ══════════ -->
+  <section>
+    <h2><span class="icon">⚙️</span>4. How We Use Information</h2>
+    <p>Because we do not collect personal information, there is nothing we use for marketing, profiling,
+    or analytics purposes. The locally stored data described in Section 3 is used exclusively to:</p>
+    <ul>
+      <li>Save and restore your game progress between sessions</li>
+      <li>Run the Leitner spaced-repetition review system correctly</li>
+      <li>Remember your chosen settings and theme preferences</li>
+      <li>Tailor the in-app experience to your self-reported learner age</li>
+    </ul>
+  </section>
+
+  <!-- ══════════ 5. DATA SHARING ══════════ -->
+  <section>
+    <h2><span class="icon">🤝</span>5. Data Sharing and Disclosure</h2>
+    <p>
+      We do not sell, rent, trade, or otherwise share your information with any third party, because we
+      never receive it in the first place. All data remains exclusively on your device.
+    </p>
+    <p>
+      No advertising networks, analytics providers, or data brokers have access to any information generated
+      by your use of the App.
+    </p>
+  </section>
+
+  <!-- ══════════ 6. THIRD-PARTY SERVICES ══════════ -->
+  <section>
+    <h2><span class="icon">🔌</span>6. Third-Party Services and SDKs</h2>
+    <p>
+      Der Die Das QUEST does not integrate any third-party analytics SDKs (e.g., Firebase Analytics,
+      Crashlytics), advertising SDKs (e.g., AdMob, Facebook Audience Network), or cloud-hosted databases.
+    </p>
+    <p>
+      The App may use the <strong>Android Text-to-Speech (TTS)</strong> engine built into the Android
+      operating system to pronounce German words. This feature:
+    </p>
+    <ul>
+      <li>Operates entirely locally on your device</li>
+      <li>Does not transmit any audio or text to external servers</li>
+      <li>Is subject to Android's own system permissions, not our control</li>
+    </ul>
+    <p>
+      The App is distributed through the <strong>Google Play Store</strong>. Google may collect certain
+      technical and device information as part of standard Play Store operations. Please review
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's
+      Privacy Policy</a> for details on data they collect independently.
+    </p>
+  </section>
+
+  <!-- ══════════ 7. CHILDREN'S PRIVACY ══════════ -->
+  <section>
+    <h2><span class="icon">🧒</span>7. Children's Privacy</h2>
+    <p>
+      Der Die Das QUEST is an educational game suitable for learners of all ages. We take children's privacy
+      very seriously and comply with applicable laws, including the Children's Online Privacy Protection
+      Act (COPPA) and equivalent international regulations.
+    </p>
+    <div class="highlight">
+      We do <strong>not</strong> knowingly collect any personal information from children under the age of 13
+      (or the applicable age of digital consent in your jurisdiction). Because the App collects no personal
+      information from any user of any age, children's data is inherently protected.
+    </div>
+    <p>
+      The <strong>Self-Reported Learner Age</strong> feature allows users (or their parents/guardians) to select
+      an age group to tailor difficulty and content. This selection is stored locally on the device only and is
+      never transmitted to us or any third party.
+    </p>
+    <p>
+      No account creation, email address, or personal details are required at any point. If you are a parent
+      or guardian and believe your child has provided any personal information through the App, please contact
+      us immediately at the address in Section 11 and we will promptly address the concern.
+    </p>
+  </section>
+
+  <!-- ══════════ 8. DATA SECURITY ══════════ -->
+  <section>
+    <h2><span class="icon">🔒</span>8. Data Security</h2>
+    <p>
+      Your gameplay data is stored using Android's standard secure local storage mechanisms — Room Database
+      (SQLite) and SharedPreferences — which are sandboxed by the Android operating system to prevent access
+      by other applications.
+    </p>
+    <p>
+      Because no personal data is ever transmitted over a network, the risk of interception or remote data
+      breach is eliminated by design. Your data security is therefore tied entirely to the security of your
+      own device.
+    </p>
+    <p>
+      We recommend following standard good practices such as keeping your device updated and using a screen
+      lock to protect all apps and data on your device.
+    </p>
+  </section>
+
+  <!-- ══════════ 9. DATA RETENTION & DELETION ══════════ -->
+  <section>
+    <h2><span class="icon">🗑️</span>9. Data Retention and Deletion</h2>
+    <p>
+      All data generated by the App is stored locally on your device for as long as the App is installed.
+      You can delete all App data at any time through standard Android mechanisms:
+    </p>
+    <ul>
+      <li>
+        <strong>Clear App Data:</strong> Go to <em>Settings → Apps → Der Die Das QUEST → Storage → Clear Data</em>.
+        This permanently deletes all locally stored progress and settings.
+      </li>
+      <li>
+        <strong>Uninstall the App:</strong> Uninstalling Der Die Das QUEST removes all associated local data
+        from your device permanently.
+      </li>
+    </ul>
+    <p>
+      Because we hold no copies of your data on any server, there is no additional deletion request required
+      from us.
+    </p>
+  </section>
+
+  <!-- ══════════ 10. YOUR RIGHTS ══════════ -->
+  <section>
+    <h2><span class="icon">⚖️</span>10. Your Privacy Rights</h2>
+    <p>
+      Depending on your country of residence, you may have rights under applicable data protection law,
+      including those under the EU General Data Protection Regulation (GDPR), the UK GDPR, the California
+      Consumer Privacy Act (CCPA), or other regional frameworks.
+    </p>
+    <p>
+      Since Der Die Das QUEST does not collect, process, or store any personal data on our end, most
+      of these rights (such as the right to access, rectify, or erase personal data held by us) are
+      satisfied by default — there is simply no personal data for us to hold, provide, or delete.
+    </p>
+    <p>
+      If you have any questions about your rights or believe we have inadvertently processed any personal
+      data, please contact us using the details in Section 11.
+    </p>
+  </section>
+
+  <!-- ══════════ 11. CONTACT ══════════ -->
+  <div class="contact-card">
+    <h2><span class="icon">✉️</span>11. Contact Us</h2>
+    <p>
+      If you have any questions, concerns, or requests regarding this Privacy Policy or the App's privacy
+      practices, please reach out:
+    </p>
+    <p><strong>Developer:</strong> Gurup Games</p>
+    <p>
+      <strong>Support Email:</strong>
+      <a href="mailto:deepthigurup@gmail.com">deepthigurup@gmail.com</a>
+    </p>
+    <p style="margin-top:0.75rem; font-size:0.85rem; color:rgba(255,255,255,0.65);">
+      We aim to respond to all inquiries within 5 business days.
+    </p>
+  </div>
+
+  <!-- ══════════ 12. CHANGES ══════════ -->
+  <section>
+    <h2><span class="icon">📝</span>12. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in the App's functionality,
+      legal requirements, or our practices. When we do, we will:
+    </p>
+    <ul>
+      <li>Update the <strong>Effective Date</strong> at the top of this page</li>
+      <li>Post the revised policy at the same URL and link it in the App's Google Play Store listing</li>
+    </ul>
+    <p>
+      We encourage you to review this page periodically. Continued use of the App after any changes
+      constitutes your acceptance of the updated policy.
+    </p>
+    <p>
+      If the changes are material — for example, if we were ever to introduce any form of data collection —
+      we will provide a more prominent notice within the App itself before such changes take effect.
+    </p>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <p>
+      <strong>Effective Date: June 25, 2026</strong> &nbsp;|&nbsp;
+      App: Der Die Das QUEST &nbsp;|&nbsp;
+      Developer: Gurup Games &nbsp;|&nbsp;
+      Contact: <a href="mailto:deepthigurup@gmail.com" style="color:var(--primary);">deepthigurup@gmail.com</a>
+    </p>
+    <p style="margin-top:0.5rem;">
+      This privacy policy was written for the Android release of Der Die Das QUEST on the Google Play Store.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
